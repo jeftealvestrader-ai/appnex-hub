@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#10182f">
+  <title>APPNEX HUB</title>
+  <style>
+    :root{--bg:#0b1224;--panel:#121d36;--panel2:#182541;--text:#f4f7ff;--muted:#aab6d0;--blue:#4388ff;--cyan:#26d6c5;--line:rgba(255,255,255,.10);--danger:#ff7272}
+    *{box-sizing:border-box} body{margin:0;background:radial-gradient(ellipse at 20% 0%,#1a3560 0%,transparent 42%),linear-gradient(160deg,#0b1224,#101a31 65%,#0b1224);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;min-height:100vh}
+    button,input{font:inherit} .wrap{width:min(100%,980px);margin:auto;padding:22px 16px 48px}
+    header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 2px 26px}
+    .brand{display:flex;align-items:center;gap:11px;font-weight:900;letter-spacing:.5px;font-size:20px}
+    .logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,var(--blue),var(--cyan));display:grid;place-items:center;box-shadow:0 8px 26px #1d78ff55;font-size:20px}
+    .status{font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:8px 11px}
+    .hero{padding:26px 4px 24px}.eyebrow{color:var(--cyan);font-weight:800;font-size:12px;letter-spacing:2px;text-transform:uppercase}
+    h1{font-size:clamp(32px,7vw,54px);line-height:1.03;letter-spacing:-1.8px;margin:12px 0}
+    .gradient{background:linear-gradient(90deg,#fff,#78d9ff 65%,#63efd7);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .sub{color:var(--muted);font-size:15px;line-height:1.6;max-width:620px;margin:0}
+    .panel{background:linear-gradient(145deg,rgba(25,39,68,.96),rgba(16,27,49,.96));border:1px solid var(--line);border-radius:24px;padding:22px;box-shadow:0 18px 50px #0003}
+    .auth{max-width:520px;margin:8px auto 28px}.panel h2{margin:0 0 7px;font-size:22px}.hint{color:var(--muted);font-size:13px;line-height:1.5;margin:0 0 18px}
+    label{display:block;font-size:13px;color:#d5def2;margin:13px 0 7px;font-weight:650}
+    input{width:100%;border:1px solid #344362;background:#0d1730;color:white;border-radius:13px;padding:14px 15px;outline:none}
+    input:focus{border-color:var(--blue);box-shadow:0 0 0 3px #4388ff22}
+    .btn{width:100%;border:0;border-radius:14px;padding:14px 16px;font-weight:800;cursor:pointer;margin-top:12px;min-height:49px}
+    .primary{background:linear-gradient(100deg,var(--blue),#2bafff);color:white;box-shadow:0 8px 22px #287bff35}
+    .google{background:#fff;color:#17213a}.ghost{background:#243453;color:white;border:1px solid var(--line)}
+    .btn:disabled{opacity:.55;cursor:wait}.switch{color:var(--muted);text-align:center;font-size:13px;margin:16px 0 0}.switch button{border:0;background:none;color:#73cfff;font-weight:800;padding:4px;cursor:pointer}
+    .message{display:none;margin-top:13px;padding:12px;border-radius:12px;font-size:13px;line-height:1.45;background:#213655;color:#dceaff}.message.error{background:#4a2634;color:#ffdce3}
+    .hidden{display:none!important}
+    .topline{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:12px 0 18px}.user{color:var(--muted);font-size:13px;overflow-wrap:anywhere}
+    .smallbtn{border:1px solid var(--line);border-radius:12px;padding:10px 13px;background:#1a2947;color:white;font-weight:700}
+    .section-title{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:24px 2px 14px}.section-title h2{margin:0;font-size:23px}.section-title p{margin:5px 0 0;color:var(--muted);font-size:13px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+    .app{background:linear-gradient(150deg,#192946,#121e37);border:1px solid var(--line);border-radius:20px;padding:18px;min-height:200px;display:flex;flex-direction:column}
+    .appicon{width:48px;height:48px;border-radius:15px;background:linear-gradient(135deg,#327dff,#24cdbd);display:grid;place-items:center;font-size:22px;margin-bottom:14px}
+    .app h3{margin:0 0 7px;font-size:18px}.app p{color:var(--muted);font-size:13px;line-height:1.5;margin:0 0 18px;flex:1}
+    .app .btn{margin-top:auto}.tag{font-size:10px;color:#91f1df;border:1px solid #2a9f91;border-radius:99px;padding:5px 8px;display:inline-block;margin-bottom:9px;width:max-content}
+    .empty{color:var(--muted);border:1px dashed #405071;border-radius:16px;padding:20px;text-align:center;grid-column:1/-1}
+    footer{text-align:center;color:#7786a4;font-size:12px;padding:32px 8px 0}
+    @media(max-width:520px){.wrap{padding:15px 13px 35px}header{padding-bottom:15px}.hero{padding-top:18px}.panel{padding:19px;border-radius:20px}.status{font-size:10px}.topline{align-items:flex-start}}
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand"><div class="logo">✦</div><span>APPNEX <span class="gradient">HUB</span></span></div>
+    <div class="status">PLATAFORMA APPNEX</div>
+  </header>
+
+  <section class="hero">
+    <div class="eyebrow">Um só lugar. Vários aplicativos.</div>
+    <h1>Seu mundo de apps<br><span class="gradient">começa aqui.</span></h1>
+    <p class="sub">Entre na sua conta para acessar seus aplicativos AppNex em uma plataforma centralizada.</p>
+  </section>
+
+  <section id="authPanel" class="panel auth">
+    <h2 id="authTitle">Acesse sua conta</h2>
+    <p class="hint" id="authHint">Entre com seu e-mail e senha ou continue com sua conta Google.</p>
+    <form id="authForm">
+      <div id="nameWrap" class="hidden">
+        <label for="name">Nome</label><input id="name" type="text" autocomplete="name" placeholder="Seu nome">
+      </div>
+      <label for="email">E-mail</label><input id="email" type="email" autocomplete="email" placeholder="voce@email.com" required>
+      <label for="password">Senha</label><input id="password" type="password" autocomplete="current-password" placeholder="Sua senha" minlength="6" required>
+      <button class="btn primary" id="submitBtn" type="submit">Entrar</button>
+    </form>
+    <button class="btn google" id="googleBtn" type="button">Continuar com Google</button>
+    <p class="switch" id="switchText">Ainda não tem conta? <button id="switchBtn" type="button">Criar cadastro</button></p>
+    <div id="authMessage" class="message" role="status"></div>
+  </section>
+
+  <section id="hubPanel" class="hidden">
+    <div class="topline">
+      <div><div class="eyebrow">Área do usuário</div><div class="user" id="userLabel"></div></div>
+      <button class="smallbtn" id="logoutBtn" type="button">Sair</button>
+    </div>
+    <div class="section-title"><div><h2>Meus aplicativos</h2><p>Aplicativos disponíveis na plataforma.</p></div></div>
+    <div id="appsGrid" class="grid"><div class="empty">Carregando aplicativos...</div></div>
+    <div id="hubMessage" class="message"></div>
+  </section>
+  <footer>APPNEX HUB · Sua plataforma de aplicativos</footer>
+</div>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+  import {
+    getAuth, onAuthStateChanged, createUserWithEmailAndPassword,
+    signInWithEmailAndPassword, GoogleAuthProvider, signInWithRedirect,
+    getRedirectResult, signOut, updateProfile
+  } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+  import { getFirestore, collection, getDocs, query, orderBy } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+  // Configuração do projeto Firebase APPNEX HUB
+  const firebaseConfig = {
+    apiKey: "AIzaSyArajV53OHd9Uqx3qrrDUB1mz0R4Yqplik",
+    authDomain: "appnex-hub.firebaseapp.com",
+    projectId: "appnex-hub",
+    storageBucket: "appnex-hub.firebasestorage.app",
+    messagingSenderId: "706659921946",
+    appId: "1:706659921946:web:2c2065bbf8960b8ea0e1a3",
+    measurementId: "G-FYCJ5NCR93"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+  const provider = new GoogleAuthProvider();
+
+  const $ = (id) => document.getElementById(id);
+  let isRegister = false;
+
+  function showMessage(id, message, error=false) {
+    const el = $(id);
+    el.textContent = message;
+    el.classList.remove("hidden", "error");
+    el.style.display = "block";
+    if (error) el.classList.add("error");
+  }
+  function clearMessage(id) {
+    const el = $(id); el.textContent = ""; el.style.display = "none"; el.classList.remove("error");
+  }
+  function setMode(register) {
+    isRegister = register;
+    $("authTitle").textContent = register ? "Crie sua conta" : "Acesse sua conta";
+    $("authHint").textContent = register ? "Cadastre-se gratuitamente para entrar no APPNEX HUB." : "Entre com seu e-mail e senha ou continue com sua conta Google.";
+    $("nameWrap").classList.toggle("hidden", !register);
+    $("name").required = register;
+    $("password").autocomplete = register ? "new-password" : "current-password";
+    $("submitBtn").textContent = register ? "Criar minha conta" : "Entrar";
+    $("switchText").firstChild.textContent = register ? "Já tem uma conta? " : "Ainda não tem conta? ";
+    $("switchBtn").textContent = register ? "Fazer login" : "Criar cadastro";
+    clearMessage("authMessage");
+  }
+  $("switchBtn").addEventListener("click", () => setMode(!isRegister));
+
+  $("authForm").addEventListener("submit", async (event) => {
+    event.preventDefault();
+    clearMessage("authMessage");
+    const email = $("email").value.trim();
+    const password = $("password").value;
+    const name = $("name").value.trim();
+    const button = $("submitBtn");
+    button.disabled = true;
+    try {
+      if (isRegister) {
+        const credential = await createUserWithEmailAndPassword(auth, email, password);
+        if (name) await updateProfile(credential.user, { displayName: name });
+      } else {
+        await signInWithEmailAndPassword(auth, email, password);
+      }
+    } catch (error) {
+      showMessage("authMessage", friendlyError(error), true);
+    } finally {
+      button.disabled = false;
+    }
+  });
+
+  $("googleBtn").addEventListener("click", async () => {
+    clearMessage("authMessage");
+    try { await signInWithRedirect(auth, provider); }
+    catch (error) { showMessage("authMessage", friendlyError(error), true); }
+  });
+
+  $("logoutBtn").addEventListener("click", async () => {
+    try { await signOut(auth); }
+    catch (error) { showMessage("hubMessage", friendlyError(error), true); }
+  });
+
+  function friendlyError(error) {
+    const messages = {
+      "auth/email-already-in-use":"Este e-mail já está cadastrado. Faça login.",
+      "auth/invalid-email":"Digite um e-mail válido.",
+      "auth/weak-password":"A senha precisa ter pelo menos 6 caracteres.",
+      "auth/invalid-credential":"E-mail ou senha incorretos.",
+      "auth/user-not-found":"Conta não encontrada. Confira o e-mail ou crie uma conta.",
+      "auth/wrong-password":"Senha incorreta.",
+      "auth/too-many-requests":"Muitas tentativas. Aguarde um pouco e tente novamente.",
+      "auth/operation-not-allowed":"Este método de login ainda não está ativado no Firebase.",
+      "auth/unauthorized-domain":"Este domínio ainda não está autorizado no Firebase Authentication."
+    };
+    return messages[error?.code] || ("Não foi possível concluir. " + (error?.message || "Tente novamente."));
+  }
+
+  function safeText(value, fallback="") {
+    return typeof value === "string" && value.trim() ? value.trim() : fallback;
+  }
+
+  function renderApps(items) {
+    const grid = $("appsGrid");
+    grid.replaceChildren();
+    if (!items.length) {
+      const empty = document.createElement("div");
+      empty.className = "empty";
+      empty.textContent = "Nenhum aplicativo foi encontrado na coleção products do Firestore.";
+      grid.appendChild(empty);
+      return;
+    }
+    const icons = {"instrutor-pro":"🚘","agenda-pro":"📅","appnex-bot":"🤖"};
+    items.forEach((item) => {
+      const data = item.data;
+      if (data.status && data.status !== "active") return;
+      const card = document.createElement("article");
+      card.className = "app";
+      const icon = document.createElement("div"); icon.className = "appicon";
+      icon.textContent = icons[data.slug] || "✦";
+      const tag = document.createElement("span"); tag.className = "tag"; tag.textContent = "APPNEX";
+      const title = document.createElement("h3"); title.textContent = safeText(data.name, item.id);
+      const desc = document.createElement("p"); desc.textContent = safeText(data.description, "Aplicativo da plataforma AppNex.");
+      const link = safeText(data.url, safeText(data.appUrl, ""));
+      const btn = document.createElement("button"); btn.className = "btn " + (link ? "primary" : "ghost");
+      btn.type = "button"; btn.textContent = link ? "Abrir aplicativo" : "Acesso não configurado";
+      btn.disabled = !link;
+      if (link) btn.addEventListener("click", () => window.open(link, "_blank", "noopener,noreferrer"));
+      card.append(icon, tag, title, desc, btn);
+      grid.appendChild(card);
+    });
+    if (!grid.children.length) {
+      const empty = document.createElement("div"); empty.className = "empty";
+      empty.textContent = "Não há aplicativos ativos no momento."; grid.appendChild(empty);
+    }
+  }
+
+  async function loadApps() {
+    $("appsGrid").innerHTML = '<div class="empty">Carregando aplicativos...</div>';
+    try {
+      const snapshot = await getDocs(query(collection(db, "products"), orderBy("name")));
+      renderApps(snapshot.docs.map(doc => ({id:doc.id, data:doc.data()})));
+    } catch (error) {
+      $("appsGrid").replaceChildren();
+      const empty = document.createElement("div"); empty.className = "empty";
+      empty.textContent = error.code === "permission-denied"
+        ? "O Firebase bloqueou a leitura do catálogo. Confirme se o usuário está conectado e se as regras de /products permitem leitura para usuários autenticados."
+        : "Erro ao carregar o catálogo: " + (error.message || "tente novamente.");
+      $("appsGrid").appendChild(empty);
+    }
+  }
+
+  onAuthStateChanged(auth, async (user) => {
+    if (user) {
+      $("authPanel").classList.add("hidden");
+      $("hubPanel").classList.remove("hidden");
+      $("userLabel").textContent = user.displayName || user.email || "Usuário conectado";
+      await loadApps();
+    } else {
+      $("hubPanel").classList.add("hidden");
+      $("authPanel").classList.remove("hidden");
+      setMode(false);
+    }
+  });
+
+  getRedirectResult(auth).catch((error) => showMessage("authMessage", friendlyError(error), true));
+</script>
+</body>
+</html>
