@@ -1,260 +1,30 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#101828">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101828">
 <title>APPNEX HUB</title>
 <style>
-:root{--bg:#101828;--panel:#1b2940;--blue:#3985ff;--cyan:#16c5d8;--text:#f5f7fb;--muted:#aab6c8;--line:#34445e}
-*{box-sizing:border-box}
-body{margin:0;background:linear-gradient(145deg,#101828,#142b46);color:var(--text);font-family:Arial,sans-serif;min-height:100vh}
-.wrap{width:min(100%,850px);margin:auto;padding:22px 16px 45px}
-header{display:flex;align-items:center;gap:12px;margin-bottom:30px}
-.logo{width:48px;height:48px;border-radius:15px;background:linear-gradient(135deg,#3985ff,#16c5d8);display:grid;place-items:center;font-size:25px;font-weight:900}
-.brand{font-size:22px;font-weight:900;letter-spacing:1px}
-.brand small{display:block;font-size:11px;color:var(--muted);font-weight:500;letter-spacing:2px;margin-top:3px}
-.hero{padding:20px 2px 25px}
-.hero span{color:#48c9e1;font-size:12px;font-weight:bold;letter-spacing:2px}
-h1{font-size:clamp(30px,7vw,43px);margin:12px 0;line-height:1.1}
-p{color:var(--muted);line-height:1.6}
-.panel{background:rgba(27,41,64,.96);border:1px solid var(--line);border-radius:19px;padding:21px;margin:18px 0;box-shadow:0 12px 35px #0002}
-h2{font-size:20px;margin:0 0 17px}
-label{display:block;font-size:13px;color:#d4deed;margin:14px 0 7px}
-input{width:100%;padding:15px;border-radius:11px;border:1px solid var(--line);background:#101d30;color:white;font-size:16px;outline:none}
-input:focus{border-color:var(--blue)}
-button{border:0;border-radius:12px;padding:15px;font-weight:bold;font-size:15px;cursor:pointer}
-.primary{width:100%;background:linear-gradient(100deg,#2875ef,#16b8d1);color:white;margin-top:16px}
-.google{width:100%;background:white;color:#26364d;margin-top:10px}
-.link{background:none;color:#73c9ff;padding:12px 0}
-.message{display:none;padding:12px;border-radius:10px;margin-top:13px;font-size:13px;line-height:1.5;background:#263b56;color:#fff}
-.message.error{background:#542d3b}
-.hidden{display:none!important}
-.topline{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-.user{font-size:13px;color:var(--muted);overflow-wrap:anywhere}
-.apps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
-.app{background:#202f48;border:1px solid var(--line);padding:19px;border-radius:16px}
-.appicon{width:48px;height:48px;border-radius:14px;background:linear-gradient(135deg,#2875ef,#16b8d1);display:grid;place-items:center;font-size:23px;margin-bottom:13px}
-.app h3{margin:0 0 8px;font-size:18px}
-.app p{font-size:13px;min-height:42px}
-.tag{display:inline-block;font-size:11px;color:#73d9e6;background:#173e50;padding:6px 9px;border-radius:20px}
-.status{font-size:11px;color:#a8e6bd;margin-left:5px}
-.empty{border:1px dashed #52647e;border-radius:14px;padding:20px;text-align:center;color:var(--muted)}
-footer{text-align:center;color:#7788a1;font-size:12px;padding:25px 5px}
-</style>
-</head>
-<body>
-<div class="wrap">
-<header>
- <div class="logo">A</div>
- <div class="brand">APPNEX HUB<small>SUA CENTRAL DE APLICATIVOS</small></div>
-</header>
-
-<section class="hero">
- <span>TECNOLOGIA APPNEX</span>
- <h1>Todos os seus aplicativos em um só lugar.</h1>
- <p>Entre na sua conta e encontre as soluções AppNex para facilitar seu trabalho e sua rotina.</p>
-</section>
-
-<section id="authPanel" class="panel">
- <h2 id="authTitle">Acesse sua conta</h2>
- <p id="authDescription">Entre para acessar o catálogo de aplicativos AppNex.</p>
- <form id="authForm">
-  <label for="email">E-mail</label>
-  <input id="email" type="email" placeholder="seu@email.com" autocomplete="email" required>
-  <label for="password">Senha</label>
-  <input id="password" type="password" placeholder="Sua senha" minlength="6" autocomplete="current-password" required>
-  <button class="primary" id="submitBtn" type="submit">ENTRAR</button>
- </form>
- <button class="google" id="googleBtn" type="button">🌐 Entrar com Google</button>
- <button class="link" id="toggleMode" type="button">Ainda não tem conta? Criar cadastro</button>
- <button class="link" id="resetBtn" type="button">Esqueci minha senha</button>
- <div id="authMessage" class="message"></div>
-</section>
-
-<section id="catalogPanel" class="hidden">
- <div class="panel">
-  <div class="topline">
-   <div>
-    <h2>Olá! Bem-vindo ao HUB 👋</h2>
-    <div class="user" id="userEmail"></div>
-   </div>
-   <button class="link" id="logoutBtn">Sair da conta</button>
-  </div>
- </div>
- <h2>Aplicativos AppNex</h2>
- <p>Conheça as soluções disponíveis na plataforma.</p>
- <div id="appsList" class="apps">
-  <div class="empty">Carregando aplicativos...</div>
- </div>
- <div id="catalogMessage" class="message"></div>
-</section>
-
-<footer>APPNEX HUB © 2026 · Tecnologia para simplificar.</footer>
-</div>
-
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
-
+:root{--panel:#1b2940;--blue:#3985ff;--cyan:#16c5d8;--text:#f5f7fb;--muted:#aab6c8;--line:#34445e}*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#101828,#142b46);color:var(--text);font-family:Arial,sans-serif;min-height:100vh}.wrap{width:min(100%,850px);margin:auto;padding:22px 16px 45px}header{display:flex;align-items:center;gap:12px;margin-bottom:30px}.logo{width:48px;height:48px;border-radius:15px;background:linear-gradient(135deg,#3985ff,#16c5d8);display:grid;place-items:center;font-size:25px;font-weight:900}.brand{font-size:22px;font-weight:900;letter-spacing:1px}.brand small{display:block;font-size:11px;color:var(--muted);font-weight:500;letter-spacing:2px;margin-top:3px}.hero{padding:20px 2px 25px}.hero span{color:#48c9e1;font-size:12px;font-weight:bold;letter-spacing:2px}h1{font-size:clamp(30px,7vw,43px);margin:12px 0;line-height:1.1}p{color:var(--muted);line-height:1.6}.panel{background:rgba(27,41,64,.96);border:1px solid var(--line);border-radius:19px;padding:21px;margin:18px 0;box-shadow:0 12px 35px #0002}h2{font-size:20px;margin:0 0 17px}label{display:block;font-size:13px;color:#d4deed;margin:14px 0 7px}input{width:100%;padding:15px;border-radius:11px;border:1px solid var(--line);background:#101d30;color:white;font-size:16px;outline:none}input:focus{border-color:var(--blue)}button{border:0;border-radius:12px;padding:15px;font-weight:bold;font-size:15px;cursor:pointer}.primary{width:100%;background:linear-gradient(100deg,#2875ef,#16b8d1);color:white;margin-top:16px}.google{width:100%;background:white;color:#26364d;margin-top:10px}.link{background:none;color:#73c9ff;padding:12px 0}.message{display:none;padding:12px;border-radius:10px;margin-top:13px;font-size:13px;line-height:1.5;background:#263b56;color:#fff}.message.error{background:#542d3b}.hidden{display:none!important}.topline{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.user{font-size:13px;color:var(--muted);overflow-wrap:anywhere}.apps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.app{background:#202f48;border:1px solid var(--line);padding:19px;border-radius:16px;display:flex;flex-direction:column;min-height:245px}.appicon{width:48px;height:48px;border-radius:14px;background:linear-gradient(135deg,#2875ef,#16b8d1);display:grid;place-items:center;font-size:23px;margin-bottom:13px}.app h3{margin:0 0 8px;font-size:18px}.app p{font-size:13px;min-height:42px;flex:1}.tag{display:inline-block;font-size:11px;color:#73d9e6;background:#173e50;padding:6px 9px;border-radius:20px;width:max-content}.status{font-size:11px;color:#a8e6bd;margin:10px 0 0}.open-app{display:block;text-align:center;text-decoration:none;background:linear-gradient(100deg,#2875ef,#16b8d1);color:white;border-radius:11px;padding:13px;margin-top:15px;font-weight:bold;font-size:14px}.open-app:active{transform:scale(.98)}.empty{border:1px dashed #52647e;border-radius:14px;padding:20px;text-align:center;color:var(--muted);grid-column:1/-1}footer{text-align:center;color:#7788a1;font-size:12px;padding:25px 5px}
+</style></head><body><div class="wrap">
+<header><div class="logo">A</div><div class="brand">APPNEX HUB<small>SUA CENTRAL DE APLICATIVOS</small></div></header>
+<section class="hero"><span>TECNOLOGIA APPNEX</span><h1>Todos os seus aplicativos em um só lugar.</h1><p>Entre na sua conta e encontre as soluções AppNex para facilitar seu trabalho e sua rotina.</p></section>
+<section id="authPanel" class="panel"><h2 id="authTitle">Acesse sua conta</h2><p id="authDescription">Entre para acessar o catálogo de aplicativos AppNex.</p><form id="authForm"><label for="email">E-mail</label><input id="email" type="email" placeholder="seu@email.com" autocomplete="email" required><label for="password">Senha</label><input id="password" type="password" placeholder="Sua senha" minlength="6" autocomplete="current-password" required><button class="primary" id="submitBtn" type="submit">ENTRAR</button></form><button class="google" id="googleBtn" type="button">🌐 Entrar com Google</button><button class="link" id="toggleMode" type="button">Ainda não tem conta? Criar cadastro</button><button class="link" id="resetBtn" type="button">Esqueci minha senha</button><div id="authMessage" class="message"></div></section>
+<section id="catalogPanel" class="hidden"><div class="panel"><div class="topline"><div><h2>Olá! Bem-vindo ao HUB 👋</h2><div class="user" id="userEmail"></div></div><button class="link" id="logoutBtn" type="button">Sair da conta</button></div></div><h2>Aplicativos AppNex</h2><p>Conheça as soluções disponíveis na plataforma.</p><div id="appsList" class="apps"><div class="empty">Carregando aplicativos...</div></div><div id="catalogMessage" class="message"></div></section>
+<footer>APPNEX HUB © 2026 · Tecnologia para simplificar.</footer></div>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 <script>
-const firebaseConfig = {
- apiKey: "AIzaSyArajV53OHd9Uqx3qrrDUB1mz0R4Yqplik",
- authDomain: "appnex-hub.firebaseapp.com",
- projectId: "appnex-hub",
- storageBucket: "appnex-hub.firebasestorage.app",
- messagingSenderId: "706659921946",
- appId: "1:706659921946:web:2c2065bbf8960b8ea0e1a3",
- measurementId: "G-FYCJ5NCR93"
-};
-
-firebase.initializeApp(firebaseConfig);
-const auth = firebase.auth();
-const db = firebase.firestore();
-
-const $ = id => document.getElementById(id);
-let registerMode = false;
-
-function showMessage(id,text,error=false){
- const el=$(id);
- el.textContent=text;
- el.className="message"+(error?" error":"");
- el.style.display="block";
-}
-function clearMessage(id){
- $(id).style.display="none";
-}
-
-$("toggleMode").addEventListener("click",()=>{
- registerMode=!registerMode;
- $("authTitle").textContent=registerMode?"Criar sua conta":"Acesse sua conta";
- $("authDescription").textContent=registerMode?"Cadastre-se gratuitamente para entrar no APPNEX HUB.":"Entre para acessar o catálogo de aplicativos AppNex.";
- $("submitBtn").textContent=registerMode?"CRIAR CONTA":"ENTRAR";
- $("toggleMode").textContent=registerMode?"Já tem uma conta? Entrar":"Ainda não tem conta? Criar cadastro";
- $("password").autocomplete=registerMode?"new-password":"current-password";
- clearMessage("authMessage");
-});
-
-$("authForm").addEventListener("submit",async e=>{
- e.preventDefault();
- clearMessage("authMessage");
- const email=$("email").value.trim();
- const password=$("password").value;
- const btn=$("submitBtn");
- btn.disabled=true;
- btn.textContent="AGUARDE...";
- try{
-  if(registerMode){
-   await auth.createUserWithEmailAndPassword(email,password);
-  }else{
-   await auth.signInWithEmailAndPassword(email,password);
-  }
- }catch(error){
-  const messages={
-   "auth/email-already-in-use":"Este e-mail já possui cadastro. Entre na sua conta.",
-   "auth/invalid-email":"Digite um e-mail válido.",
-   "auth/weak-password":"A senha precisa ter pelo menos 6 caracteres.",
-   "auth/invalid-credential":"E-mail ou senha incorretos.",
-   "auth/network-request-failed":"Falha na conexão. Verifique sua internet."
-  };
-  showMessage("authMessage",messages[error.code]||error.message,true);
- }finally{
-  btn.disabled=false;
-  btn.textContent=registerMode?"CRIAR CONTA":"ENTRAR";
- }
-});
-
-$("googleBtn").addEventListener("click",async()=>{
- try{
-  const provider=new firebase.auth.GoogleAuthProvider();
-  await auth.signInWithRedirect(provider);
- }catch(error){
-  showMessage("authMessage",error.message,true);
- }
-});
-
-auth.getRedirectResult().catch(error=>{
- showMessage("authMessage","Não foi possível entrar com Google: "+error.message,true);
-});
-
-$("resetBtn").addEventListener("click",async()=>{
- const email=$("email").value.trim();
- if(!email){
-  showMessage("authMessage","Digite seu e-mail primeiro para receber o link de recuperação.",true);
-  return;
- }
- try{
-  await auth.sendPasswordResetEmail(email);
-  showMessage("authMessage","Enviamos um link de recuperação para seu e-mail.");
- }catch(error){
-  showMessage("authMessage",error.message,true);
- }
-});
-
+const firebaseConfig={apiKey:"AIzaSyArajV53OHd9Uqx3qrrDUB1mz0R4Yqplik",authDomain:"appnex-hub.firebaseapp.com",projectId:"appnex-hub",storageBucket:"appnex-hub.firebasestorage.app",messagingSenderId:"706659921946",appId:"1:706659921946:web:2c2065bbf8960b8ea0e1a3",measurementId:"G-FYCJ5NCR93"};
+firebase.initializeApp(firebaseConfig);const auth=firebase.auth();const db=firebase.firestore();const $=id=>document.getElementById(id);let registerMode=false;
+// Links oficiais: a chave é o slug do documento em /products no Firestore.
+const APP_LINKS={"instrutor-pro":"https://instrutorpro.appnex.app.br/","agenda-pro":"https://agendapro.appnex.app.br/","appnex-bot":"https://jeftealvestrader-ai.github.io/IAAPPNEX/"};
+const APP_ICONS={"instrutor-pro":"🚘","agenda-pro":"📅","appnex-bot":"🤖"};
+function showMessage(id,text,error=false){const el=$(id);el.textContent=text;el.className="message"+(error?" error":"");el.style.display="block"}function clearMessage(id){$(id).style.display="none"}
+$("toggleMode").addEventListener("click",()=>{registerMode=!registerMode;$("authTitle").textContent=registerMode?"Criar sua conta":"Acesse sua conta";$("authDescription").textContent=registerMode?"Cadastre-se gratuitamente para entrar no APPNEX HUB.":"Entre para acessar o catálogo de aplicativos AppNex.";$("submitBtn").textContent=registerMode?"CRIAR CONTA":"ENTRAR";$("toggleMode").textContent=registerMode?"Já tem uma conta? Entrar":"Ainda não tem conta? Criar cadastro";$("password").autocomplete=registerMode?"new-password":"current-password";clearMessage("authMessage")});
+$("authForm").addEventListener("submit",async e=>{e.preventDefault();clearMessage("authMessage");const email=$("email").value.trim(),password=$("password").value,btn=$("submitBtn");btn.disabled=true;btn.textContent="AGUARDE...";try{if(registerMode)await auth.createUserWithEmailAndPassword(email,password);else await auth.signInWithEmailAndPassword(email,password)}catch(error){const messages={"auth/email-already-in-use":"Este e-mail já possui cadastro. Entre na sua conta.","auth/invalid-email":"Digite um e-mail válido.","auth/weak-password":"A senha precisa ter pelo menos 6 caracteres.","auth/invalid-credential":"E-mail ou senha incorretos.","auth/network-request-failed":"Falha na conexão. Verifique sua internet.","auth/too-many-requests":"Muitas tentativas. Aguarde um pouco e tente novamente."};showMessage("authMessage",messages[error.code]||error.message,true)}finally{btn.disabled=false;btn.textContent=registerMode?"CRIAR CONTA":"ENTRAR"}});
+$("googleBtn").addEventListener("click",async()=>{try{await auth.signInWithRedirect(new firebase.auth.GoogleAuthProvider())}catch(error){showMessage("authMessage",error.message,true)}});auth.getRedirectResult().catch(error=>showMessage("authMessage","Não foi possível entrar com Google: "+error.message,true));
+$("resetBtn").addEventListener("click",async()=>{const email=$("email").value.trim();if(!email){showMessage("authMessage","Digite seu e-mail primeiro para receber o link de recuperação.",true);return}try{await auth.sendPasswordResetEmail(email);showMessage("authMessage","Enviamos um link de recuperação para seu e-mail.")}catch(error){showMessage("authMessage",error.message,true)}});
 $("logoutBtn").addEventListener("click",()=>auth.signOut());
-
-function makeAppCard(doc){
- const data=doc.data();
- const card=document.createElement("article");
- card.className="app";
- const icon=document.createElement("div");
- icon.className="appicon";
- icon.textContent="✦";
- const title=document.createElement("h3");
- title.textContent=data.name||doc.id;
- const description=document.createElement("p");
- description.textContent=data.description||"Aplicativo da plataforma AppNex.";
- const category=document.createElement("span");
- category.className="tag";
- category.textContent=data.category||"App AppNex";
- const status=document.createElement("span");
- status.className="status";
- status.textContent=data.status==="active"?"● Ativo":"● Em preparação";
- card.append(icon,title,description,category,status);
- return card;
-}
-
-async function loadApps(){
- const list=$("appsList");
- list.replaceChildren();
- const loading=document.createElement("div");
- loading.className="empty";
- loading.textContent="Carregando catálogo...";
- list.appendChild(loading);
- try{
-  const snapshot=await db.collection("products").get();
-  list.replaceChildren();
-  const products=snapshot.docs.filter(doc=>doc.data().status==="active");
-  if(!products.length){
-   const empty=document.createElement("div");
-   empty.className="empty";
-   empty.textContent="Nenhum aplicativo ativo encontrado no catálogo.";
-   list.appendChild(empty);
-   return;
-  }
-  products.forEach(doc=>list.appendChild(makeAppCard(doc)));
- }catch(error){
-  list.replaceChildren();
-  const empty=document.createElement("div");
-  empty.className="empty";
-  empty.textContent="Não foi possível carregar o catálogo. Verifique sua conexão e as regras do Firestore.";
-  list.appendChild(empty);
-  showMessage("catalogMessage",error.message,true);
- }
-}
-
-auth.onAuthStateChanged(user=>{
- if(user){
-  $("authPanel").classList.add("hidden");
-  $("catalogPanel").classList.remove("hidden");
-  $("userEmail").textContent=user.email||"Conta Google";
-  loadApps();
- }else{
-  $("authPanel").classList.remove("hidden");
-  $("catalogPanel").classList.add("hidden");
- }
-});
-</script>
-</body>
-</html>
+function makeAppCard(doc){const data=doc.data(),slug=String(data.slug||doc.id).toLowerCase(),card=document.createElement("article");card.className="app";const icon=document.createElement("div");icon.className="appicon";icon.textContent=APP_ICONS[slug]||"✦";const title=document.createElement("h3");title.textContent=data.name||doc.id;const description=document.createElement("p");description.textContent=data.description||"Aplicativo da plataforma AppNex.";const category=document.createElement("span");category.className="tag";category.textContent=data.category||"App AppNex";const status=document.createElement("div");status.className="status";status.textContent="● Disponível";const link=APP_LINKS[slug]||data.url||data.appUrl||"";card.append(icon,title,description,category,status);if(link){const button=document.createElement("a");button.className="open-app";button.href=link;button.target="_blank";button.rel="noopener noreferrer";button.textContent="ABRIR APLICATIVO ↗";card.appendChild(button)}else{const unavailable=document.createElement("div");unavailable.className="status";unavailable.textContent="Link de acesso ainda não configurado.";card.appendChild(unavailable)}return card}
+async function loadApps(){const list=$("appsList");list.replaceChildren();const loading=document.createElement("div");loading.className="empty";loading.textContent="Carregando catálogo...";list.appendChild(loading);clearMessage("catalogMessage");try{const snapshot=await db.collection("products").get();list.replaceChildren();const products=snapshot.docs.filter(doc=>{const data=doc.data();return !data.status||data.status==="active"}).sort((a,b)=>(a.data().name||a.id).localeCompare(b.data().name||b.id,"pt-BR"));if(!products.length){const empty=document.createElement("div");empty.className="empty";empty.textContent="Nenhum aplicativo ativo encontrado no catálogo.";list.appendChild(empty);return}products.forEach(doc=>list.appendChild(makeAppCard(doc)))}catch(error){list.replaceChildren();const empty=document.createElement("div");empty.className="empty";empty.textContent="Não foi possível carregar o catálogo. Verifique sua conexão e as regras do Firestore.";list.appendChild(empty);showMessage("catalogMessage",error.message,true)}}
+auth.onAuthStateChanged(user=>{if(user){$("authPanel").classList.add("hidden");$("catalogPanel").classList.remove("hidden");$("userEmail").textContent=user.email||"Conta Google";loadApps()}else{$("authPanel").classList.remove("hidden");$("catalogPanel").classList.add("hidden")}});
+</script></body></html>
